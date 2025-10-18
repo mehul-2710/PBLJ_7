@@ -1,0 +1,52 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package PartC;
+
+public class Student {
+   private int studentID;
+   private String name;
+   private String department;
+   private double marks;
+
+   public Student(int var1, String var2, String var3, double var4) {
+      this.studentID = var1;
+      this.name = var2;
+      this.department = var3;
+      this.marks = var4;
+   }
+
+   public int getStudentID() {
+      return this.studentID;
+   }
+
+   public void setStudentID(int var1) {
+      this.studentID = var1;
+   }
+
+   public String getName() {
+      return this.name;
+   }
+
+   public void setName(String var1) {
+      this.name = var1;
+   }
+
+   public String getDepartment() {
+      return this.department;
+   }
+
+   public void setDepartment(String var1) {
+      this.department = var1;
+   }
+
+   public double getMarks() {
+      return this.marks;
+   }
+
+   public void setMarks(double var1) {
+      this.marks = var1;
+   }
+
+   public String toString() {
+      return "Student [ID=" + this.studentID + ", Name=" + this.name + ", Department=" + this.department + ", Marks=" + this.marks + "]";
+   }
+}

@@ -1,0 +1,70 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package PartC;
+
+import java.util.InputMismatchException;
+import java.util.List;
+
+public class PartC {
+   public PartC() {
+   }
+
+   public static void main(String[] var0) {
+      StudentController var1 = new StudentController();
+      StudentView var2 = new StudentView();
+      boolean var3 = true;
+
+      while(var3) {
+         try {
+            int var4 = var2.showMenuAndGetChoice();
+            switch (var4) {
+               case 1:
+                  Student var5 = var2.getNewStudentDetails();
+                  if (var1.addStudent(var5)) {
+                     var2.showMessage("Student added successfully!");
+                  } else {
+                     var2.showMessage("Failed to add student. ID might already exist.");
+                  }
+                  break;
+               case 2:
+                  List var6 = var1.getAllStudents();
+                  var2.displayAllStudents(var6);
+                  break;
+               case 3:
+                  int var7 = var2.getStudentIdForOperation("Update");
+                  Student var8 = var1.getStudentById(var7);
+                  if (var8 != null) {
+                     Student var12 = var2.getUpdatedStudentDetails(var8);
+                     if (var1.updateStudent(var12)) {
+                        var2.showMessage("Student details updated successfully!");
+                     } else {
+                        var2.showMessage("Failed to update student details.");
+                     }
+                  } else {
+                     var2.showMessage("Student with ID " + var7 + " not found.");
+                  }
+                  break;
+               case 4:
+                  int var9 = var2.getStudentIdForOperation("Delete");
+                  if (var1.deleteStudent(var9)) {
+                     var2.showMessage("Student record deleted successfully!");
+                  } else {
+                     var2.showMessage("Failed to delete student. ID not found.");
+                  }
+                  break;
+               case 5:
+                  var3 = false;
+                  break;
+               default:
+                  var2.showMessage("Invalid choice. Please enter a number between 1 and 5.");
+            }
+         } catch (NumberFormatException | InputMismatchException var10) {
+            var2.showMessage("Invalid input. Please enter a valid number.");
+         } catch (Exception var11) {
+            var2.showMessage("An unexpected error occurred: " + var11.getMessage());
+         }
+      }
+
+      var1.closeConnection();
+      var2.showMessage("Exiting application. Goodbye!");
+   }
+}

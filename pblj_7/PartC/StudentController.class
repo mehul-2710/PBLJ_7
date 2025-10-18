@@ -1,0 +1,273 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package PartC;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class StudentController {
+   private static final String DB_URL = "jdbc:mysql://bytexldb.com:5051/db_43zu3wphc";
+   private static final String DB_USER = "user_43zu3wphc";
+   private static final String DB_PASSWORD = "p43zu3wphc";
+   private Connection connection;
+
+   public StudentController() {
+      try {
+         this.connection = DriverManager.getConnection("jdbc:mysql://bytexldb.com:5051/db_43zu3wphc", "user_43zu3wphc", "p43zu3wphc");
+         this.createStudentTableIfNotExists();
+      } catch (SQLException var2) {
+         System.err.println("Database connection error: " + var2.getMessage());
+         System.exit(1);
+      }
+
+   }
+
+   private void createStudentTableIfNotExists() {
+      String var1 = "CREATE TABLE IF NOT EXISTS Student (studentID INT PRIMARY KEY, name VARCHAR(100) NOT NULL, department VARCHAR(50), marks DOUBLE)";
+
+      try {
+         Statement var2 = this.connection.createStatement();
+
+         try {
+            var2.execute(var1);
+         } catch (Throwable var6) {
+            if (var2 != null) {
+               try {
+                  var2.close();
+               } catch (Throwable var5) {
+                  var6.addSuppressed(var5);
+               }
+            }
+
+            throw var6;
+         }
+
+         if (var2 != null) {
+            var2.close();
+         }
+      } catch (SQLException var7) {
+         System.err.println("Error creating table: " + var7.getMessage());
+      }
+
+   }
+
+   public boolean addStudent(Student var1) {
+      String var2 = "INSERT INTO Student (studentID, name, department, marks) VALUES (?, ?, ?, ?)";
+
+      try {
+         PreparedStatement var3 = this.connection.prepareStatement(var2);
+
+         boolean var5;
+         try {
+            var3.setInt(1, var1.getStudentID());
+            var3.setString(2, var1.getName());
+            var3.setString(3, var1.getDepartment());
+            var3.setDouble(4, var1.getMarks());
+            int var4 = var3.executeUpdate();
+            var5 = var4 > 0;
+         } catch (Throwable var7) {
+            if (var3 != null) {
+               try {
+                  var3.close();
+               } catch (Throwable var6) {
+                  var7.addSuppressed(var6);
+               }
+            }
+
+            throw var7;
+         }
+
+         if (var3 != null) {
+            var3.close();
+         }
+
+         return var5;
+      } catch (SQLException var8) {
+         System.err.println("Error adding student: " + var8.getMessage());
+         return false;
+      }
+   }
+
+   public List<Student> getAllStudents() {
+      ArrayList var1 = new ArrayList();
+      String var2 = "SELECT * FROM Student";
+
+      try {
+         Statement var3 = this.connection.createStatement();
+
+         try {
+            ResultSet var4 = var3.executeQuery(var2);
+
+            try {
+               while(var4.next()) {
+                  var1.add(new Student(var4.getInt("studentID"), var4.getString("name"), var4.getString("department"), var4.getDouble("marks")));
+               }
+            } catch (Throwable var9) {
+               if (var4 != null) {
+                  try {
+                     var4.close();
+                  } catch (Throwable var8) {
+                     var9.addSuppressed(var8);
+                  }
+               }
+
+               throw var9;
+            }
+
+            if (var4 != null) {
+               var4.close();
+            }
+         } catch (Throwable var10) {
+            if (var3 != null) {
+               try {
+                  var3.close();
+               } catch (Throwable var7) {
+                  var10.addSuppressed(var7);
+               }
+            }
+
+            throw var10;
+         }
+
+         if (var3 != null) {
+            var3.close();
+         }
+      } catch (SQLException var11) {
+         System.err.println("Error fetching students: " + var11.getMessage());
+      }
+
+      return var1;
+   }
+
+   public Student getStudentById(int var1) {
+      String var2 = "SELECT * FROM Student WHERE studentID = ?";
+
+      try {
+         PreparedStatement var3 = this.connection.prepareStatement(var2);
+
+         Student var5;
+         label54: {
+            try {
+               var3.setInt(1, var1);
+               ResultSet var4 = var3.executeQuery();
+               if (var4.next()) {
+                  var5 = new Student(var4.getInt("studentID"), var4.getString("name"), var4.getString("department"), var4.getDouble("marks"));
+                  break label54;
+               }
+            } catch (Throwable var7) {
+               if (var3 != null) {
+                  try {
+                     var3.close();
+                  } catch (Throwable var6) {
+                     var7.addSuppressed(var6);
+                  }
+               }
+
+               throw var7;
+            }
+
+            if (var3 != null) {
+               var3.close();
+            }
+
+            return null;
+         }
+
+         if (var3 != null) {
+            var3.close();
+         }
+
+         return var5;
+      } catch (SQLException var8) {
+         System.err.println("Error fetching student by ID: " + var8.getMessage());
+         return null;
+      }
+   }
+
+   public boolean updateStudent(Student var1) {
+      String var2 = "UPDATE Student SET name = ?, department = ?, marks = ? WHERE studentID = ?";
+
+      try {
+         PreparedStatement var3 = this.connection.prepareStatement(var2);
+
+         boolean var5;
+         try {
+            var3.setString(1, var1.getName());
+            var3.setString(2, var1.getDepartment());
+            var3.setDouble(3, var1.getMarks());
+            var3.setInt(4, var1.getStudentID());
+            int var4 = var3.executeUpdate();
+            var5 = var4 > 0;
+         } catch (Throwable var7) {
+            if (var3 != null) {
+               try {
+                  var3.close();
+               } catch (Throwable var6) {
+                  var7.addSuppressed(var6);
+               }
+            }
+
+            throw var7;
+         }
+
+         if (var3 != null) {
+            var3.close();
+         }
+
+         return var5;
+      } catch (SQLException var8) {
+         System.err.println("Error updating student: " + var8.getMessage());
+         return false;
+      }
+   }
+
+   public boolean deleteStudent(int var1) {
+      String var2 = "DELETE FROM Student WHERE studentID = ?";
+
+      try {
+         PreparedStatement var3 = this.connection.prepareStatement(var2);
+
+         boolean var5;
+         try {
+            var3.setInt(1, var1);
+            int var4 = var3.executeUpdate();
+            var5 = var4 > 0;
+         } catch (Throwable var7) {
+            if (var3 != null) {
+               try {
+                  var3.close();
+               } catch (Throwable var6) {
+                  var7.addSuppressed(var6);
+               }
+            }
+
+            throw var7;
+         }
+
+         if (var3 != null) {
+            var3.close();
+         }
+
+         return var5;
+      } catch (SQLException var8) {
+         System.err.println("Error deleting student: " + var8.getMessage());
+         return false;
+      }
+   }
+
+   public void closeConnection() {
+      try {
+         if (this.connection != null && !this.connection.isClosed()) {
+            this.connection.close();
+         }
+      } catch (SQLException var2) {
+         System.err.println("Error closing connection: " + var2.getMessage());
+      }
+
+   }
+}

@@ -1,0 +1,88 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+package PartC;
+
+import java.util.Iterator;
+import java.util.List;
+import java.util.Scanner;
+
+public class StudentView {
+   private Scanner scanner;
+
+   public StudentView() {
+      this.scanner = new Scanner(System.in);
+   }
+
+   public int showMenuAndGetChoice() {
+      System.out.println("\n--- Student Management System ---");
+      System.out.println("1. Add New Student");
+      System.out.println("2. View All Students");
+      System.out.println("3. Update Student Details");
+      System.out.println("4. Delete Student Record");
+      System.out.println("5. Exit");
+      System.out.print("Enter your choice: ");
+
+      try {
+         return Integer.parseInt(this.scanner.nextLine());
+      } catch (NumberFormatException var2) {
+         return -1;
+      }
+   }
+
+   public Student getNewStudentDetails() {
+      System.out.println("\n--- Add New Student ---");
+      System.out.print("Enter Student ID: ");
+      int var1 = Integer.parseInt(this.scanner.nextLine());
+      System.out.print("Enter Name: ");
+      String var2 = this.scanner.nextLine();
+      System.out.print("Enter Department: ");
+      String var3 = this.scanner.nextLine();
+      System.out.print("Enter Marks: ");
+      double var4 = Double.parseDouble(this.scanner.nextLine());
+      return new Student(var1, var2, var3, var4);
+   }
+
+   public void displayAllStudents(List<Student> var1) {
+      System.out.println("\n--- List of All Students ---");
+      if (var1.isEmpty()) {
+         System.out.println("No student records found.");
+      } else {
+         Iterator var2 = var1.iterator();
+
+         while(var2.hasNext()) {
+            Student var3 = (Student)var2.next();
+            System.out.println(var3);
+         }
+      }
+
+   }
+
+   public int getStudentIdForOperation(String var1) {
+      System.out.printf("\n--- %s Student ---\n", var1);
+      System.out.print("Enter the Student ID to " + var1.toLowerCase() + ": ");
+      return Integer.parseInt(this.scanner.nextLine());
+   }
+
+   public Student getUpdatedStudentDetails(Student var1) {
+      System.out.println("Enter new details (leave blank to keep current value):");
+      System.out.print("Update Name [" + var1.getName() + "]: ");
+      String var2 = this.scanner.nextLine();
+      if (var2.isEmpty()) {
+         var2 = var1.getName();
+      }
+
+      System.out.print("Update Department [" + var1.getDepartment() + "]: ");
+      String var3 = this.scanner.nextLine();
+      if (var3.isEmpty()) {
+         var3 = var1.getDepartment();
+      }
+
+      System.out.print("Update Marks [" + var1.getMarks() + "]: ");
+      String var4 = this.scanner.nextLine();
+      double var5 = var4.isEmpty() ? var1.getMarks() : Double.parseDouble(var4);
+      return new Student(var1.getStudentID(), var2, var3, var5);
+   }
+
+   public void showMessage(String var1) {
+      System.out.println(var1);
+   }
+}
